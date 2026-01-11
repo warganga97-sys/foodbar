@@ -1,0 +1,204 @@
+body{
+  font-family:'Segoe UI', sans-serif;
+  margin:0;
+  background:#0d0d0d;
+  color:#fff;
+}
+
+/* HEADER */
+header{
+  background:linear-gradient(135deg,#1a0f00,#0d0d0d);
+  padding:15px 5%;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+header > div{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+}
+header > div > div:first-child{
+  font-size:1.8rem;
+  font-weight:800;
+  background:linear-gradient(90deg,#ffb703,#ff5400,#ffd166);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+header button{
+  background:rgba(255,183,3,0.08);
+  border:1px solid rgba(255,183,3,0.6);
+  color:#ffb703;
+  padding:8px 16px;
+  border-radius:25px;
+  margin:4px;
+  cursor:pointer;
+  transition:0.3s;
+}
+header button:hover{
+  background:#ffb703;
+  color:#000;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:50px 10%;
+}
+.hero h1{
+  font-size:2.5rem;
+  color:#ffb703;
+}
+.hero p{
+  color:#ddd;
+}
+
+/* Slideshow */
+.slideshow-container {
+  max-width:650px;
+  margin:20px auto;
+  position:relative;
+}
+
+.mySlides {
+  display:none;
+  position:relative;
+}
+
+.mySlides img {
+  width: 80%;
+  max-width: 600px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* Overlay for food name & order button */
+.overlay{
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  color:#fff;
+  text-align:center;
+  background:rgba(0,0,0,0.5);
+  padding:15px 25px;
+  border-radius:15px;
+  animation:slideup 1s ease forwards;
+}
+.overlay h2{
+  margin:0 0 10px;
+  font-size:1.5rem;
+  text-shadow:0 0 8px #000;
+}
+.order-btn{
+  display:inline-block;
+  padding:10px 20px;
+  background:#25D366; /* WhatsApp green */
+  color:#fff;
+  text-decoration:none;
+  border-radius:30px;
+  font-weight:bold;
+  transition:0.3s;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+.order-btn:hover{
+  background:#128C7E;
+  transform:scale(1.05);
+  box-shadow:0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* Caption & number text */
+.text {
+  color:#fff;
+  font-size:16px;
+  padding:8px 12px;
+  position:absolute;
+  bottom:15px;
+  width:100%;
+  text-align:center;
+  background:rgba(0,0,0,0.4);
+  border-radius:0 0 15px 15px;
+}
+.numbertext {
+  color:#fff;
+  font-size:14px;
+  padding:8px 12px;
+  position:absolute;
+  top:0;
+}
+
+/* Vertical Dots on Left */
+.dots {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 100;
+}
+
+.dot {
+  height:12px;
+  width:12px;
+  background:#bbb;
+  border-radius:50%;
+  display:inline-block;
+  transition:0.3s;
+  cursor:pointer;
+}
+.active {
+  background-color:#ffb703;
+}
+
+/* Animations */
+.fade {
+  animation-name:fade;
+  animation-duration:1s; /* Faster fade */
+}
+@keyframes fade{
+  from {opacity:0.4} 
+  to {opacity:1}
+}
+@keyframes slideup{
+  from{opacity:0; transform:translateX(-50%) translateY(20px);}
+  to{opacity:1; transform:translateX(-50%) translateY(0);}
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero h1{font-size:2rem;}
+  .overlay h2{font-size:1.2rem;}
+  .order-btn{padding:8px 16px; font-size:14px;}
+}
+header > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: #222;
+}
+
+.nav-group {
+    display: flex;
+    gap: 10px; /* Space between buttons */
+}
+
+button {
+    padding: 8px 15px;
+    cursor: pointer;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff0000;
+}

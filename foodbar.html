@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nepali Food Menu</title>
+<style>
+  body {
+    font-family:'Segoe UI', sans-serif;
+    margin:0;
+    background:#f5f5f5;
+    color:#333;
+    scroll-behavior: smooth;
+  }
+  h1 {
+    text-align:center;
+    color:#ff5400;
+    margin-top:20px;
+  }
+  .food-container {
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:20px;
+    max-width:1200px;
+    margin:auto;
+  }
+  .card {
+    perspective:1000px;
+  }
+  .inner-card {
+    position:relative;
+    width:100%;
+    padding-top:120%;
+    transform-style:preserve-3d;
+    transition: transform 0.8s;
+  }
+  .card:hover .inner-card {
+    transform: rotateY(180deg);
+  }
+  .card-front, .card-back {
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  }
+  .card-front {
+    background:#fff;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+  }
+  .card-front img {
+    width:100%;
+    height:150px;
+    object-fit:cover;
+  }
+  .card-front h2 {
+    margin:10px 0 5px;
+    color:#ff5400;
+  }
+  .card-front p {
+    font-size:14px;
+    text-align:center;
+    padding:0 10px;
+  }
+  .card-back {
+    background:#25D366;
+    color:#fff;
+    transform:rotateY(180deg);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    text-align:center;
+  }
+  .card-back h2 {
+    margin-bottom:10px;
+  }
+  .order-btn {
+    padding:10px 20px;
+    background:#fff;
+    color:#25D366;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+    transition:0.3s;
+  }
+  .order-btn:hover {
+    background:#128C7E;
+    color:#fff;
+    transform:scale(1.05);
+  }
+
+  /* Back button styles */
+  .back-btn {
+    display:block;
+    width:200px;
+    margin:50px auto 30px;
+    padding:15px 25px;
+    background:#ff5400;
+    color:#fff;
+    text-align:center;
+    font-weight:bold;
+    border-radius:30px;
+    text-decoration:none;
+    transition:0.4s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  }
+  .back-btn:hover {
+    background:#e63900;
+    transform:scale(1.1) rotate(-2deg);
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+  }
+
+  @media(max-width:768px){
+    .card-front img { height:120px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Nepali Food Menu</h1>
+
+<div class="food-container">
+
+  <!-- Momo -->
+  <div class="card">
+    <div class="inner-card">
+      <div class="card-front">
+        <img src="abbu1.png" alt="Momo">
+        <h2>Juicy Steamed Momo</h2>
+        <p>Minced meat/vegetables, spices | Rs.120</p>
+      </div>
+      <div class="card-back">
+        <h2>Order Now</h2>
+        <a href="https://wa.me/9779765646345?text=Hello,%20I%20want%20to%20order%20Momo" class="order-btn" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chatpata -->
+  <div class="card">
+    <div class="inner-card">
+      <div class="card-front">
+        <img src="chatpat.png" alt="Chatpata">
+        <h2>Chatpata</h2>
+        <p>Spicy tangy potato & masala | Rs.70</p>
+      </div>
+      <div class="card-back">
+        <h2>Order Now</h2>
+        <a href="https://wa.me/9779765646345?text=Hello,%20I%20want%20to%20order%20Chatpata" class="order-btn" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pani Puri -->
+  <div class="card">
+    <div class="inner-card">
+      <div class="card-front">
+        <img src="panipuri.png" alt="Pani Puri">
+        <h2>Pani Puri</h2>
+        <p>Hollow puris with spicy water & filling | Rs.90</p>
+      </div>
+      <div class="card-back">
+        <h2>Order Now</h2>
+        <a href="https://wa.me/9779765646345?text=Hello,%20I%20want%20to%20order%20Pani%20Puri" class="order-btn" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Breakfast items -->
+  <div class="card">
+    <div class="inner-card">
+      <div class="card-front">
+        <img src="selroti.png" alt="Sel Roti">
+        <h2>Sel Roti</h2>
+        <p>Rice flour, sugar, ghee | Rs.80</p>
+      </div>
+      <div class="card-back">
+        <h2>Order Now</h2>
+        <a href="https://wa.me/9779765646345?text=Hello,%20I%20want%20to%20order%20Sel%20Roti" class="order-btn" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chatamari -->
+  <div class="card">
+    <div class="inner-card">
+      <div class="card-front">
+        <img src="chatmari.png" alt="Chatamari">
+        <h2>Chatamari</h2>
+        <p>Rice flour, meat/vegetables, spices | Rs.120</p>
+      </div>
+      <div class="card-back">
+        <h2>Order Now</h2>
+        <a href="https://wa.me/9779765646345?text=Hello,%20I%20want%20to%20order%20Chatamari" class="order-btn" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dal Bhat -->
+  <div class="card">
+    <div class="inner-card">
+      <div class="card-front">
+        <img src="dalbat.png" alt="Dal Bhat">
+        <h2>Dal Bhat</h2>
+        <p>Rice, lentils, vegetables, pickle | Rs.200</p>
+      </div>
+      <div class="card-back">
+        <h2>Order Now</h2>
+        <a href="https://wa.me/9779765646345?text=Hello,%20I%20want%20to%20order%20Dal%20Bhat" class="order-btn" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chicken Chowmein -->
+  <div class="card">
+    <div class="inner-card">
+      <div class="card-front">
+        <img src="chickenchowein.png" alt="Chicken Chowmein">
+        <h2>Chicken Chowmein</h2>
+        <p>Noodles, chicken, vegetables, soy sauce | Rs.180</p>
+      </div>
+      <div class="card-back">
+        <h2>Order Now</h2>
+        <a href="https://wa.me/9779765646345?text=Hello,%20I%20want%20to%20order%20Chicken%20Chowmein" class="order-btn" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aloo Tama -->
+  <div class="card">
+    <div class="inner-card">
+      <div class="card-front">
+        <img src="alootama.png" alt="Aloo Tama">
+        <h2>Aloo Tama</h2>
+        <p>Potato, bamboo shoots, spices | Rs.150</p>
+      </div>
+      <div class="card-back">
+        <h2>Order Now</h2>
+        <a href="https://wa.me/9779765646345?text=Hello,%20I%20want%20to%20order%20Aloo%20Tama" class="order-btn" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fried Rice -->
+  <div class="card">
+    <div class="inner-card">
+      <div class="card-front">
+        <img src="friedrice.png" alt="Fried Rice">
+        <h2>Fried Rice</h2>
+        <p>Rice, eggs, vegetables, sauces | Rs.160</p>
+      </div>
+      <div class="card-back">
+        <h2>Order Now</h2>
+        <a href="https://wa.me/9779765646345?text=Hello,%20I%20want%20to%20order%20Fried%20Rice" class="order-btn" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thukpa -->
+  <div class="card">
+    <div class="inner-card">
+      <div class="card-front">
+        <img src="tukpa.png" alt="Thukpa">
+        <h2>Thukpa</h2>
+        <p>Noodles, vegetables, meat | Rs.150</p>
+      </div>
+      <div class="card-back">
+        <h2>Order Now</h2>
+        <a href="https://wa.me/9779765646345?text=Hello,%20I%20want%20to%20order%20Thukpa" class="order-btn" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Masu Vaat -->
+  <div class="card">
+    <div class="inner-card">
+      <div class="card-front">
+        <img src="masubat.png" alt="Masu Vaat">
+        <h2>Masu Vaat</h2>
+        <p>Buff meat with rice & spices | Rs.220</p>
+      </div>
+      <div class="card-back">
+        <h2>Order Now</h2>
+        <a href="https://wa.me/9779765646345?text=Hello,%20I%20want%20to%20order%20Masu%20Vaat" class="order-btn" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tea with Cigarette -->
+  <div class="card">
+    <div class="inner-card">
+      <div class="card-front">
+        <img src="cigratetea.png" alt="Tea with Cigarette">
+        <h2>Tea with Cigarette</h2>
+        <p>Masala tea served with cigarette | Rs.50</p>
+      </div>
+      <div class="card-back">
+        <h2>Order Now</h2>
+        <a href="https://wa.me/9779765646345?text=Hello,%20I%20want%20to%20order%20Tea%20with%20Cigarette" class="order-btn" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Back Button -->
+<a href="#" class="back-btn" id="backBtn">Back to Top</a>
+<a href="index.html" class="back-btn" id="backBtn">Back to Home</a>
+
+<script>
+  // Smooth scroll to top
+  const backBtn = document.getElementById('backBtn');
+  backBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>

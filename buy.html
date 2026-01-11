@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Foodbar – Eat or Starve 😈🍕</title>
+
+<style>
+body{
+    margin:0;
+    font-family: "Comic Sans MS", Arial;
+    background: linear-gradient(135deg,#ff9800,#ff1744);
+    color:#fff;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.app{
+    width:380px;
+    background:rgba(0,0,0,0.7);
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 0 30px #000;
+}
+
+h1{
+    text-align:center;
+    color:#ffd700;
+    margin-bottom:5px;
+}
+
+small{
+    display:block;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.food{
+    background:rgba(255,255,255,0.1);
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.food span{
+    float:right;
+}
+
+button{
+    width:100%;
+    margin-top:10px;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.buy{ background:#4caf50; }
+.loc{ background:#03a9f4; }
+.manage{ background:#e91e63; }
+
+button:hover{ opacity:0.85; }
+
+.log{
+    margin-top:10px;
+    background:#000;
+    padding:10px;
+    height:110px;
+    overflow:auto;
+    font-size:13px;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+<h1>🍔 Foodbar</h1>
+<small>Order fast… before hunger orders YOU 😈</small>
+
+<div class="food">🍕 Pizza <span>$8</span></div>
+<div class="food">🍔 Burger <span>$5</span></div>
+<div class="food">🥤 Coke <span>$2</span></div>
+
+<button class="buy" onclick="buyFood()">🛒 Buy Food</button>
+<button class="loc" onclick="getLocation()">📍 Share My Location</button>
+<button class="manage" onclick="manager()">📦 Product Manager</button>
+
+<div class="log" id="log">
+System: Welcome hungry human 😄
+</div>
+</div>
+
+<script>
+let customerLocation = null;
+
+function log(msg){
+    document.getElementById("log").innerHTML += "<br>👉 " + msg;
+}
+
+function buyFood(){
+    log("Order placed ✅");
+    log("Chef is cooking like a superhero 🦸‍♂️🔥");
+}
+
+function getLocation(){
+    if(navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(pos=>{
+            customerLocation = {
+                lat: pos.coords.latitude,
+                lon: pos.coords.longitude
+            };
+            log("Location captured 📍");
+            log("Customer hiding at: " + customerLocation.lat.toFixed(3) + ", " + customerLocation.lon.toFixed(3));
+            log(`<a href="https://www.google.com/maps?q=${customerLocation.lat},${customerLocation.lon}" target="_blank" style="color:yellow">🗺️ Open Delivery Direction</a>`);
+        }, ()=>{
+            log("Customer refused location 😒 Delivery guy crying...");
+        });
+    }else{
+        log("Your browser is too old 😵");
+    }
+}
+
+function manager(){
+    log("📦 Product Manager Panel Opened");
+    log("Pizza: READY 🍕");
+    log("Burger: ALMOST EATEN BY CHEF 🤦‍♂️");
+    log("Delivery guy running 🏃💨");
+}
+</script>
+
+</body>
+</html>

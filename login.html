@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User-Based Login</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#43cea2,#185a9d);
+  font-family:Arial;
+}
+
+.box{
+  background:#fff;
+  padding:25px;
+  width:320px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+input{
+  width:90%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:6px;
+  background:#2b6cb0;
+  color:#fff;
+  cursor:pointer;
+}
+button:hover{ background:#2c5282; }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>🔐 Login</h2>
+  <input id="username" placeholder="Username">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<script>
+/*
+  SIMULATED STORED USER DATA
+  (This would normally be created when the user signed up earlier)
+*/
+if (!localStorage.getItem("userData")) {
+  const individualUser = {
+    username: "ishwor",
+    password: "mypassword",
+    lastLogin: Date.now() - 5000 // user logged in 5 sec ago
+  };
+  localStorage.setItem("userData", JSON.stringify(individualUser));
+}
+
+/* TIME RULES */
+const ONE_SECOND = 1000;
+const ONE_DAY = 24 * 60 * 60 * 1000;
+const ONE_YEAR = 365 * ONE_DAY;
+
+// choose validity time
+const ALLOWED_TIME = ONE_DAY;
+
+function login(){
+  const inputUser = document.getElementById("username").value;
+  const inputPass = document.getElementById("password").value;
+
+  const savedData = JSON.parse(localStorage.getItem("userData"));
+
+  if(!savedData){
+    alert("❌ No user data found");
+    return;
+  }
+
+  const timePassed = Date.now() - savedData.lastLogin;
+
+  if(timePassed > ALLOWED_TIME){
+    alert("❌ Login expired. Data too old.");
+    return;
+  }
+
+  if(
+    inputUser === savedData.username &&
+    inputPass === savedData.password
+  ){
+    alert("✅ Login successful. Welcome " + inputUser);
+    savedData.lastLogin = Date.now();
+    localStorage.setItem("userData", JSON.stringify(savedData));
+  } else {
+    alert("❌ Username or password incorrect");
+  }
+}
+</script>
+
+</body>
+</html>
